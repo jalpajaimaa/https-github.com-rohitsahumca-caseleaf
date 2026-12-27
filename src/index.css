@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-forest-950: #0d2419;
+  --color-forest-900: #123524;
+  --color-forest-800: #164430;
+  --color-forest-700: #1f5a3f;
+  --color-forest-600: #2a7251;
+  --color-forest-100: #e5eee8;
+  --color-forest-50: #f2f6f3;
+
+  --color-gold-700: #876b2c;
+  --color-gold-600: #9f7f38;
+  --color-gold-500: #b59449;
+  --color-gold-200: #e8dcc0;
+  --color-gold-50: #faf6ec;
+
+  --color-canvas: #fafbf9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f6f3;
+  --color-line: #dfe5df;
+  --color-line-strong: #c8d2c9;
+  --color-ink: #16201b;
+  --color-ink-secondary: #48584f;
+  --color-ink-muted: #66756d;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle accessible focus rings */
+  :focus-visible {
+    outline: 2px solid var(--color-forest-700);
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth reduced-motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean custom scrollbars inside workspace panes */
+.caseleaf-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.caseleaf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.caseleaf-scroll::-webkit-scrollbar-thumb {
+  background: #cfd7d0;
+  border-radius: 999px;
+}
+.caseleaf-scroll::-webkit-scrollbar-thumb:hover {
+  background: #adb9af;
+}
+
+/* Markdown prose inside legal research answers */
+.legal-prose {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #1c2721;
+}
+.legal-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #123524;
+  margin-top: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+.legal-prose h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1f3328;
+  margin-top: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+.legal-prose p {
+  margin-bottom: 0.65rem;
+  max-width: 72ch;
+}
+.legal-prose ul,
+.legal-prose ol {
+  margin-top: 0.35rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.25rem;
+}
+.legal-prose ul {
+  list-style-type: disc;
+}
+.legal-prose ol {
+  list-style-type: decimal;
+}
+.legal-prose li {
+  margin-bottom: 0.3rem;
+}
+.legal-prose strong {
+  color: #122119;
+  font-weight: 600;
+}
+.legal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.85rem;
+}
+.legal-prose th {
+  text-align: left;
+  font-weight: 600;
+  color: #123524;
+  background-color: #f2f6f3;
+  border-bottom: 1px solid #c8d2c9;
+  padding: 0.5rem 0.65rem;
+}
+.legal-prose td {
+  border-bottom: 1px solid #e4eae4;
+  padding: 0.5rem 0.65rem;
+  vertical-align: top;
+}
+.legal-prose blockquote {
+  border: 1px solid #dfe5df;
+  background-color: #f6f8f5;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  margin: 0.7rem 0;
+  color: #36463d;
+}
